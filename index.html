@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقرير إنجاز العمل 2025</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #4facfe);
+            background-size: 400% 400%;
+            animation: gradient-shift 15s ease infinite;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 15l8 8-8 8-8-8z' fill='%23ffffff' opacity='0.1'/%3E%3C/svg%3E");
+            background-position: 0 0;
+            background-size: 120px 120px;
+            pointer-events: none;
+            z-index: 0;
+            animation: float 20s ease-in-out infinite;
+        }
+        .floating-stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .star {
+            position: absolute;
+            color: #fff;
+            opacity: 0.7;
+            animation: sparkle 3s ease-in-out infinite;
+        }
+        .star:nth-child(1) { top: 10%; left: 20%; font-size: 20px; animation-delay: 0s; }
+        .star:nth-child(2) { top: 20%; left: 80%; font-size: 15px; animation-delay: 0.5s; }
+        .star:nth-child(3) { top: 40%; left: 10%; font-size: 25px; animation-delay: 1s; }
+        .star:nth-child(4) { top: 60%; left: 90%; font-size: 18px; animation-delay: 1.5s; }
+        .star:nth-child(5) { top: 80%; left: 30%; font-size: 22px; animation-delay: 2s; }
+        .star:nth-child(6) { top: 70%; left: 70%; font-size: 16px; animation-delay: 2.5s; }
+        .star:nth-child(7) { top: 30%; left: 50%; font-size: 20px; animation-delay: 0.3s; }
+        .star:nth-child(8) { top: 90%; left: 60%; font-size: 19px; animation-delay: 1.8s; }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(10px);
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .employee-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        .employee-avatar {
+            font-size: 80px;
+            animation: float 3s ease-in-out infinite;
+        }
+        .employee-details h2 {
+            margin: 0 0 10px 0;
+            font-size: 1.8em;
+        }
+        .employee-details p {
+            margin: 5px 0;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        .months-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        .month-btn {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        .month-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+        .month-btn.active {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            transform: scale(1.1);
+        }
+        .month-content {
+            display: none;
+        }
+        .month-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .month-title {
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 30px;
+            color: #764ba2;
+            font-weight: bold;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .stat-item {
+            background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+            padding: 20px;
+            border-radius: 15px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+        .stat-item::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #4facfe);
+            border-radius: 15px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .stat-item:hover::after {
+            opacity: 1;
+        }
+        .stat-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.4);
+        }
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(102, 126, 234, 0.2), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+        .stat-item:hover::before {
+            transform: translateX(100%);
+        }
+        .icon {
+            font-size: 2em;
+            margin-left: 15px;
+            color: #667eea;
+            animation: float 3s ease-in-out infinite;
+        }
+        .content {
+            flex: 1;
+            color: #333;
+        }
+        .stat-number {
+            font-weight: bold;
+            font-size: 1.5em;
+            color: #764ba2;
+            display: inline-block;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        .stat-number::after {
+            content: '⭐';
+            position: absolute;
+            right: -30px;
+            top: -5px;
+            font-size: 0.6em;
+            animation: rotate 4s linear infinite;
+        }
+        .stat-number::before {
+            content: '✨';
+            position: absolute;
+            left: -25px;
+            top: -3px;
+            font-size: 0.5em;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+        .progress-bar {
+            width: 100%;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            height: 25px;
+            margin-top: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+            background-size: 200% 100%;
+            border-radius: 10px;
+            transition: width 1.5s ease-in-out;
+            animation: gradient-shift 3s ease infinite;
+            position: relative;
+        }
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: float 2s ease-in-out infinite;
+        }
+        .no-progress {
+            margin-top: 10px;
+            font-style: italic;
+            color: #666;
+            position: relative;
+            padding-right: 25px;
+        }
+        .no-progress::before {
+            content: '🌟';
+            position: absolute;
+            right: 0;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-stars">
+        <div class="star">⭐</div>
+        <div class="star">✨</div>
+        <div class="star">🌟</div>
+        <div class="star">⭐</div>
+        <div class="star">✨</div>
+        <div class="star">🌟</div>
+        <div class="star">⭐</div>
+        <div class="star">✨</div>
+    </div>
+    <div class="container">
+        <h1><i class="fas fa-file-alt"></i> تقرير إنجاز العمل للموظف ياسر ربيع شعراوي - عام 2025</h1>
+        
+        <div class="employee-info">
+            <div class="employee-avatar">👤</div>
+            <div class="employee-details">
+                <h2>معلومات الموظف</h2>
+                <p><i class="fas fa-user"></i> اسم الموظف: ياسر ربيع شعراوي</p>
+                <p><i class="fas fa-id-card"></i> رقم الملف: 120631</p>
+            </div>
+        </div>
+
+        <div class="months-nav">
+            <button class="month-btn active" onclick="showMonth('jan')">يناير</button>
+            <button class="month-btn" onclick="showMonth('feb')">فبراير</button>
+            <button class="month-btn" onclick="showMonth('mar')">مارس</button>
+            <button class="month-btn" onclick="showMonth('apr')">أبريل</button>
+            <button class="month-btn" onclick="showMonth('may')">مايو</button>
+            <button class="month-btn" onclick="showMonth('jun')">يونيو</button>
+            <button class="month-btn" onclick="showMonth('jul')">يوليو</button>
+            <button class="month-btn" onclick="showMonth('aug')">أغسطس</button>
+            <button class="month-btn" onclick="showMonth('sep')">سبتمبر</button>
+            <button class="month-btn" onclick="showMonth('oct')">أكتوبر</button>
+            <button class="month-btn" onclick="showMonth('nov')">نوفمبر</button>
+        </div>
+
+        <div id="jan" class="month-content active">
+            <h2 class="month-title">📅 شهر يناير 2025</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <i class="fas fa-tachometer-alt icon"></i>
+                    <div class="content">
+                        <span class="stat-number">99.88%</span>
+                        1- نسبة القراءات الشهرية للمجموعة
+                        <div class="progress-bar"><div class="progress-fill" style="width: 99.88%;"></div></div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-bolt icon"></i>
+                    <div class="content">
+                        <span class="stat-number">%100</span>
+                        2- نسبة قراءة عدادات Bulk Meters
+                        <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-clock icon"></i>
+                    <div class="content">
+                        <span class="stat-number">100%</span>
+                        3- نسبة أداء المهمات في نظام cc&b وفي موعدها المحدد دون تأخير
+                        <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-envelope icon"></i>
+                    <div class="content">
+                        <span class="stat-number">100%</span>
+                        4- نسبة أداء المهمات التي ترد على الاميل
+                        <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-phone icon"></i>
+                    <div class="content">
+                        <span class="stat-number">100%</span>
+                        5- نسبة أداء المهمات التي ترد لنا على برنامج Teams او من خلال الاتصال الهاتفي
+                        <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-graduation-cap icon"></i>
+                    <div class="content">
+                        6- حضور جميع الدورات التدريبة سواء ان كانت حضوريا او اون لاين في برنامج ال Teams
+                        <div class="no-progress">تدريب مستمر وشامل</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-shield-alt icon"></i>
+                    <div class="content">
+                        <span class="stat-number">100 %</span>
+                        7- انجاز المهمات المطلوبة من قسم الامن والسلامة ( HSE )
+                        <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-handshake icon"></i>
+                    <div class="content">
+                        8- التعاون مع الأقسام والوحدات الأخرى في الشركة خصوصا وحدة الفواتير
+                        <div class="no-progress">تعاون فعال ومستمر</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-calendar-alt icon"></i>
+                    <div class="content">
+                        9- العمل مع قراء بروركس يوم الأحد أسبوعيا
+                        <div class="no-progress">التزام أسبوعي منتظم</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-wifi icon"></i>
+                    <div class="content">
+                        10- التعاون مع موظفي شركة اتصالات وارسال مواقع العدادات المطلوبة لهم
+                        <div class="no-progress">شراكة تقنية قوية</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-search icon"></i>
+                    <div class="content">
+                        11- الزيارات الميدانية لقراء المجموعة والتفتيش على القراء ميدانيا و متابعة عملهم ميدانيا
+                        <div class="no-progress">مراقبة ميدانية دقيقة</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="feb" class="month-content">
+            <h2 class="month-title">📅 شهر فبراير 2025</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <i class="fas fa-tachometer-alt icon"></i>
+                    <div class="content">
+                        <span class="stat-number">99.88%</span>
+                        1- نسبة القراءات الشهرية للمجموعة
+                        <div class="progress-bar"><div class="progress-fill" style="width: 99.88%;"></div></div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-bolt icon"></i>
+                    <div class="content">
+                        <span class="stat-number">%100</span>
+                        2- نسبة قراءة عدادات Bulk Meters
+                        <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-clock icon"></i>
+                    <div class="content">
+                        <span class="stat-number">100%</span>
+                        3- نسبة أداء المهمات في نظام cc&b وفي موعدها المحدد دون تأخير
+                        <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-envelope icon"></i>
+                    <div class="content">
+                        <span class="stat-number">100%</span>
+                        4- نسبة أداء المهمات التي ترد على الاميل
+                        <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-phone icon"></i>
+                    <div class="content">
+                        <span class="stat-number">100%</span>
+                        5- نسبة أداء المهمات التي ترد لنا على برنامج Teams او من خلال الاتصال الهاتفي
+                        <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-graduation-cap icon"></i>
+                    <div class="content">
+                        6- حضور جميع الدورات التدريبة سواء ان كانت حضوريا او اون لاين في برنامج ال Teams
+                        <div class="no-progress">تدريب مستمر وشامل</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-shield-alt icon"></i>
+                    <div class="content">
+                        <span class="stat-number">100 %</span>
+                        7- انجاز المهمات المطلوبة من قسم الامن والسلامة ( HSE )
+                        <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-handshake icon"></i>
+                    <div class="content">
+                        8- التعاون مع الأقسام والوحدات الأخرى في الشركة خصوصا وحدة الفواتير
+                        <div class="no-progress">تعاون فعال ومستمر</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-calendar-alt icon"></i>
+                    <div class="content">
+                        9- العمل مع قراء بروركس يوم الأحد أسبوعيا
+                        <div class="no-progress">التزام أسبوعي منتظم</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-wifi icon"></i>
+                    <div class="content">
+                        10- التعاون مع موظفي شركة اتصالات وارسال مواقع العدادات المطلوبة لهم
+                        <div class="no-progress">شراكة تقنية قوية</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-search icon"></i>
+                    <div class="content">
+                        11- الزيارات الميدانية لقراء المجموعة والتفتيش على القراء ميدانيا و متابعة عملهم ميدانيا
+                        <div class="no-progress">مراقبة ميدانية دقيقة</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="mar" class="month-content">
+            <h2 class="month-title">📅 شهر مارس 2025</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <i class="fas fa-tachometer-alt icon"></i>
+                    <div class="content">
+                        <span class="stat-number">99.88%</span>
+                        1- نسبة القراءات الشهرية للمجموعة
+                        <div class="progress-bar"><div class="progress-fill" style="width: 99.88%;"></div></div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-bolt icon"></i>
+                    <div class="content">
+                        <span class="stat-number">%100</span>
+                        2- نسبة قراءة عدادات Bulk Meters
+                        <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-clock icon"></i>
+                    <div class="content">
+                        <span class="stat-number">100%</span>
+                        3- نسبة أداء المهمات في نظام cc&b وفي موعدها المحدد دون تأخير
+                        <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-envelope icon"></i>
+                    <div class="content">
+                        <span class="stat-number">100%</span>
+                        4- نسبة أداء المهمات التي ترد على الاميل
+                        <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-phone icon"></i>
+                    <div class="content">
+                        <span class="stat-number">100%</span>
+                        5- نسبة أداء المهمات التي ترد لنا على برنامج Teams او من خلال الاتصال الهاتفي
+                        <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-graduation-cap icon"></i>
+                    <div class="content">
+                        6- حضور جميع الدورات التدريبة سواء ان كانت حضوريا او اون لاين في برنامج ال Teams
+                        <div class="no-progress">تدريب مستمر وشامل</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-shield-alt icon"></i>
+                    <div class="content">
+                        <span class="stat-number">100 %</span>
+                        7- انجاز المهمات المطلوبة من قسم الامن والسلامة ( HSE )
+                        <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-handshake icon"></i>
+                    <div class="content">
+                        8- التعاون مع الأقسام والوحدات الأخرى في الشركة خصوصا وحدة الفواتير
+                        <div class="no-progress">تعاون فعال ومستمر</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-calendar-alt icon"></i>
+                    <div class="content">
+                        9- العمل مع قراء بروركس يوم الأحد أسبوعيا
+                        <div class="no-progress">التزام أسبوعي منتظم</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-wifi icon"></i>
+                    <div class="content">
+                        10- التعاون مع موظفي شركة اتصالات وارسال مواقع العدادات المطلوبة لهم
+                        <div class="no-progress">شراكة تقنية قوية</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-search icon"></i>
+                    <div class="content">
+                        11- الزيارات الميدانية لقراء المجموعة والتفتيش على القراء ميدانيا و متابعة عملهم ميدانيا
+                        <div class="no-progress">مراقبة ميدانية دقيقة</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="apr" class="month-content">
+            <h2 class="month-title">📅 شهر أبريل 2025</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <i class="fas fa-tachometer-alt icon"></i>
+                    <div class="content">
+                        <span class="stat-number">99.88%</span>
+                        1- نسبة القراءات الشهرية للمجموعة
+                        <div class="progress-bar"><div class="progress-fill" style="width: 99.88%;"></div></div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-bolt icon"></i>
